@@ -448,3 +448,199 @@ textarea {
         font-size: 16px;
     }
 }
+
+
+/* DAY 2 - ACCOUNTS AND EQUIPMENT */
+
+/* ACCOUNT FORMS */
+
+.form-intro,
+.form-bottom-text {
+    margin-bottom: 24px;
+    color: var(--text-muted);
+}
+
+.form-bottom-text {
+    margin-top: 24px;
+    margin-bottom: 0;
+}
+
+.help-text {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.field-error,
+.form-errors {
+    margin-top: 8px;
+    color: #ff8a8a;
+    font-size: 14px;
+}
+
+.form-group input[type="checkbox"] {
+    width: auto;
+}
+
+.form-group input[type="file"] {
+    padding: 10px;
+}
+
+.form-group input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* NAVBAR */
+
+.logout-form {
+    margin: 0;
+}
+
+.logout-form button {
+    white-space: nowrap;
+}
+
+/* USER PROFILE */
+
+.profile-card {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-username {
+    color: var(--accent);
+}
+
+.profile-bio {
+    margin: 20px 0;
+    color: var(--text-muted);
+}
+
+/* EQUIPMENT CATALOG */
+
+.catalog-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.catalog-search input,
+.catalog-search select {
+    min-height: 46px;
+    padding: 12px;
+
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-main);
+}
+
+.catalog-search input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 30px;
+}
+
+.equipment-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.equipment-image {
+    width: 100%;
+    height: 210px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.equipment-price {
+    margin: 16px 0;
+    color: var(--accent) !important;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* EQUIPMENT DETAILS */
+
+.equipment-detail {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.equipment-detail-image {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+/* PAGINATION */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 40px;
+    color: var(--text-muted);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .equipment-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .equipment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .catalog-search {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .catalog-search input {
+        width: 100%;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+}

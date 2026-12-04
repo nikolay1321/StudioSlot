@@ -1,0 +1,127 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Equipment | StudioSlot{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+
+        <h1 class="section-title">Explore Equipment</h1>
+
+        <p class="section-subtitle">
+            Discover professional audio equipment
+            for your next creative session.
+        </p>
+
+        <form method="get" class="catalog-search">
+            <input
+                type="search"
+                name="q"
+                placeholder="Search equipment..."
+                value="{{ request.GET.q }}"
+            >
+
+            <select name="category">
+                <option value="">All Categories</option>
+
+                {% for category in categories %}
+                    <option
+                        value="{{ category.pk }}"
+                        {% if request.GET.category == category.pk|stringformat:"s" %}selected{% endif %}
+                    >
+                        {{ category.name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <select name="sort">
+                <option value="newest"
+                    {% if request.GET.sort == "newest" %}selected{% endif %}>
+                    Newest First
+                </option>
+
+                <option value="price_asc"
+                    {% if request.GET.sort == "price_asc" %}selected{% endif %}>
+                    Price: Low to High
+                </option>
+
+                <option value="price_desc"
+                    {% if request.GET.sort == "price_desc" %}selected{% endif %}>
+                    Price: High to Low
+                </option>
+            </select>
+
+            <button type="submit" class="btn btn-primary">
+                Search
+            </button>
+        </form>
+
+        {% if perms.equipment.add_equipment %}
+            <a href="{% url 'equipment:add' %}"
+               class="btn btn-primary">
+                + Add Equipment
+            </a>
+        {% endif %}
+
+        <div class="equipment-grid">
+
+            {% for item in equipment_list %}
+                <article class="card equipment-card">
+
+                    {% if item.image %}
+                        <img
+                            src="{{ item.image.url }}"
+                            alt="{{ item.name }}"
+                            class="equipment-image"
+                        >
+                    {% endif %}
+
+                    <h3>{{ item.name }}</h3>
+
+                    <p>{{ item.category.name }}</p>
+
+                    <p class="equipment-price">
+                        {{ item.daily_rate }} / day
+                    </p>
+
+                    <a href="{% url 'equipment:detail' item.pk %}"
+                       class="btn btn-outline">
+                        View Details
+                    </a>
+
+                </article>
+            {% empty %}
+                <p>No equipment found.</p>
+            {% endfor %}
+
+        </div>
+
+        {% if is_paginated %}
+            <div class="pagination">
+
+                {% if page_obj.has_previous %}
+                    <a class="btn btn-outline"
+                       href="?q={{ request.GET.q|urlencode }}&category={{ request.GET.category|urlencode }}&sort={{ request.GET.sort|urlencode }}&page={{ page_obj.previous_page_number }}">
+                        Previous
+                    </a>
+                {% endif %}
+
+                <span>
+                    Page {{ page_obj.number }}
+                    of {{ page_obj.paginator.num_pages }}
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a class="btn btn-outline"
+                       href="?q={{ request.GET.q|urlencode }}&category={{ request.GET.category|urlencode }}&sort={{ request.GET.sort|urlencode }}&page={{ page_obj.next_page_number }}">
+                        Next
+                    </a>
+                {% endif %}
+
+            </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

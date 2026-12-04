@@ -1,0 +1,30 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Delete Equipment | StudioSlot{% endblock %}
+
+{% block content %}
+<section class="form-container">
+
+    <h1>Delete Equipment</h1>
+
+    <p>
+        Are you sure you want to delete
+        <strong>{{ object.name }}</strong>?
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <button type="submit" class="btn btn-primary">
+            Yes, Delete
+        </button>
+
+        <a href="{% url 'equipment:detail' object.pk %}"
+           class="btn btn-outline">
+            Cancel
+        </a>
+    </form>
+
+</section>
+{% endblock %}

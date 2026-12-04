@@ -1,0 +1,40 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Equipment Categories | StudioSlot{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+
+        <h1 class="section-title">
+            Equipment Categories
+        </h1>
+
+        <p class="section-subtitle">
+            Browse different types of studio equipment.
+        </p>
+
+        {% if perms.equipment.add_equipmentcategory %}
+            <a href="{% url 'equipment:category_add' %}"
+               class="btn btn-primary">
+                + Add Category
+            </a>
+        {% endif %}
+
+        <div class="equipment-grid">
+
+            {% for category in object_list %}
+                <div class="card">
+                    <h3>{{ category.name }}</h3>
+                    <p>{{ category.description }}</p>
+                </div>
+            {% empty %}
+                <p>No equipment categories available.</p>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,49 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Profile | StudioSlot{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+
+        <div class="profile-card card">
+
+            {% if object.avatar %}
+                <img
+                    src="{{ object.avatar.url }}"
+                    alt="Profile avatar"
+                    class="profile-avatar"
+                >
+            {% endif %}
+
+            <h1 class="section-title">
+                {{ object.display_name|default:object.username }}
+            </h1>
+
+            <p class="profile-username">
+                @{{ object.username }}
+            </p>
+
+            <p>{{ object.email }}</p>
+
+            {% if object.bio %}
+                <p class="profile-bio">
+                    {{ object.bio }}
+                </p>
+            {% else %}
+                <p class="profile-bio">
+                    No biography added yet.
+                </p>
+            {% endif %}
+
+            <a href="{% url 'accounts:profile_edit' %}"
+               class="btn btn-primary">
+                Edit Profile
+            </a>
+
+        </div>
+
+    </div>
+</section>
+{% endblock %}

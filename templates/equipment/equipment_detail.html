@@ -1,0 +1,74 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ object.name }} | StudioSlot{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+
+        <div class="card equipment-detail">
+
+            {% if object.image %}
+                <img
+                    src="{{ object.image.url }}"
+                    alt="{{ object.name }}"
+                    class="equipment-detail-image"
+                >
+            {% endif %}
+
+            <h1 class="section-title">
+                {{ object.name }}
+            </h1>
+
+            <p>
+                <strong>Category:</strong>
+                {{ object.category.name }}
+            </p>
+
+            <p>
+                <strong>Owner:</strong>
+                {{ object.owner.username }}
+            </p>
+
+            <p>{{ object.description }}</p>
+
+            <h2 class="equipment-price">
+                {{ object.daily_rate }} / day
+            </h2>
+
+            <p>
+                <strong>Availability:</strong>
+                {% if object.is_available %}
+                    Available
+                {% else %}
+                    Unavailable
+                {% endif %}
+            </p>
+
+            {% if user == object.owner %}
+                <div class="detail-actions">
+
+                    <a href="{% url 'equipment:edit' object.pk %}"
+                       class="btn btn-outline">
+                        Edit Equipment
+                    </a>
+
+                    <a href="{% url 'equipment:delete' object.pk %}"
+                       class="btn btn-outline">
+                        Delete Equipment
+                    </a>
+
+                </div>
+            {% endif %}
+
+            <a href="{% url 'equipment:list' %}"
+               class="btn btn-outline">
+                Back to Equipment
+            </a>
+
+        </div>
+
+    </div>
+</section>
+{% endblock %}

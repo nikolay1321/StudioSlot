@@ -1,0 +1,51 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Login | StudioSlot{% endblock %}
+
+{% block content %}
+<section class="form-container">
+    <h1>Welcome Back</h1>
+
+    <p class="form-intro">
+        Log in to your StudioSlot account.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form-errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% for error in field.errors %}
+                    <p class="field-error">
+                        {{ error }}
+                    </p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-primary">
+            Log In
+        </button>
+    </form>
+
+    <p class="form-bottom-text">
+        Don't have an account?
+        <a href="{% url 'accounts:register' %}" class="accent">
+            Register
+        </a>
+    </p>
+</section>
+{% endblock %}
