@@ -1,0 +1,133 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | StudioSlot{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+
+        <h1 class="section-title">
+            Welcome, {{ user.display_name|default:user.username }}!
+        </h1>
+
+        <p class="section-subtitle">
+            Manage your StudioSlot activity from one place.
+        </p>
+
+        {% if is_host %}
+
+            <div class="dashboard-heading">
+                <h2>My Studios</h2>
+
+                <a href="{% url 'studios:add' %}"
+                   class="btn btn-primary">
+                    + Add Studio
+                </a>
+            </div>
+
+            <div class="equipment-grid">
+                {% for studio in my_studios %}
+                    <div class="card">
+                        <h3>{{ studio.name }}</h3>
+
+                        <p>📍 {{ studio.city }}</p>
+
+                        <p class="equipment-price">
+                            {{ studio.hourly_rate }} / hour
+                        </p>
+
+                        <a href="{% url 'studios:detail' studio.pk %}"
+                           class="btn btn-outline">
+                            View Studio
+                        </a>
+                    </div>
+                {% empty %}
+                    <p>You haven't created any studios yet.</p>
+                {% endfor %}
+            </div>
+
+            <div class="dashboard-heading">
+                <h2>Pending Booking Requests</h2>
+            </div>
+
+            <div class="equipment-grid">
+                {% for reservation in booking_requests %}
+                    <div class="card">
+                        <h3>{{ reservation.studio.name }}</h3>
+
+                        <p>
+                            Requested by:
+                            {{ reservation.user.username }}
+                        </p>
+
+                        <p>
+                            {{ reservation.start_at|date:"d M Y, H:i" }}
+                        </p>
+
+                        <a href="{% url 'reservations:detail' reservation.pk %}"
+                           class="btn btn-outline">
+                            Review Request
+                        </a>
+                    </div>
+                {% empty %}
+                    <p>No pending booking requests.</p>
+                {% endfor %}
+            </div>
+
+        {% endif %}
+
+        <div class="dashboard-heading">
+            <h2>My Recent Reservations</h2>
+
+            {% if perms.reservations.add_reservation %}
+                <a href="{% url 'studios:list' %}"
+                   class="btn btn-primary">
+                    Find a Studio
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="equipment-grid">
+            {% for reservation in my_reservations %}
+                <div class="card">
+
+                    <h3>{{ reservation.studio.name }}</h3>
+
+                    <p>
+                        {{ reservation.start_at|date:"d M Y, H:i" }}
+                    </p>
+
+                    <p>
+                        Status:
+                        <span class="accent">
+                            {{ reservation.get_status_display }}
+                        </span>
+                    </p>
+
+                    <a href="{% url 'reservations:detail' reservation.pk %}"
+                       class="btn btn-outline">
+                        View Reservation
+                    </a>
+
+                </div>
+            {% empty %}
+                <p>You haven't made any reservations yet.</p>
+            {% endfor %}
+        </div>
+
+        <div class="dashboard-bottom">
+            <a href="{% url 'accounts:profile' %}"
+               class="btn btn-outline">
+                My Profile
+            </a>
+
+            <a href="{% url 'reservations:list' %}"
+               class="btn btn-outline">
+                All Reservations
+            </a>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

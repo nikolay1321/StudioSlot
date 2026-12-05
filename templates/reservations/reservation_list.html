@@ -1,0 +1,66 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Reservations | StudioSlot{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+
+        <h1 class="section-title">My Reservations</h1>
+
+        <p class="section-subtitle">
+            Manage your studio bookings and reservation requests.
+        </p>
+
+        {% if perms.reservations.add_reservation %}
+            <a href="{% url 'reservations:add' %}"
+               class="btn btn-primary">
+                + New Reservation
+            </a>
+        {% endif %}
+
+        <div class="equipment-grid">
+
+            {% for reservation in reservation_list %}
+                <div class="card">
+
+                    <h3>{{ reservation.studio.name }}</h3>
+
+                    <p>
+                        <strong>Booked by:</strong>
+                        {{ reservation.user.username }}
+                    </p>
+
+                    <p>
+                        <strong>Start:</strong>
+                        {{ reservation.start_at|date:"d M Y, H:i" }}
+                    </p>
+
+                    <p>
+                        <strong>End:</strong>
+                        {{ reservation.end_at|date:"d M Y, H:i" }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        <span class="accent">
+                            {{ reservation.get_status_display }}
+                        </span>
+                    </p>
+
+                    <a href="{% url 'reservations:detail' reservation.pk %}"
+                       class="btn btn-outline">
+                        View Reservation
+                    </a>
+
+                </div>
+            {% empty %}
+                <p>You don't have any reservations yet.</p>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+{% endblock %}

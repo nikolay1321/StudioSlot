@@ -1,0 +1,140 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Reservation Details | StudioSlot{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+
+        <div class="card equipment-detail">
+
+            <h1 class="section-title">
+                Reservation Details
+            </h1>
+
+            <h2>{{ object.studio.name }}</h2>
+
+            <p>
+                <strong>Booked by:</strong>
+                {{ object.user.username }}
+            </p>
+
+            <p>
+                <strong>Studio Owner:</strong>
+                {{ object.studio.owner.username }}
+            </p>
+
+            <p>
+                <strong>Start:</strong>
+                {{ object.start_at|date:"d M Y, H:i" }}
+            </p>
+
+            <p>
+                <strong>End:</strong>
+                {{ object.end_at|date:"d M Y, H:i" }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                <span class="accent">
+                    {{ object.get_status_display }}
+                </span>
+            </p>
+
+            <h3 style="margin-top: 25px;">
+                Requested Equipment
+            </h3>
+
+            <div class="reservation-equipment">
+                {% for item in object.requested_equipment.all %}
+                    <p>🎧 {{ item.name }}</p>
+                {% empty %}
+                    <p>No additional equipment requested.</p>
+                {% endfor %}
+            </div>
+
+            <h3 style="margin-top: 25px;">Notes</h3>
+
+            {% if object.notes %}
+                <p>{{ object.notes|linebreaks }}</p>
+            {% else %}
+                <p>No additional notes.</p>
+            {% endif %}
+
+            <div class="detail-actions">
+
+                {% if user == object.user and object.status == "pending" %}
+
+                    <a href="{% url 'reservations:edit' object.pk %}"
+                       class="btn btn-outline">
+                        Edit Reservation
+                    </a>
+
+                    <a href="{% url 'reservations:delete' object.pk %}"
+                       class="btn btn-outline">
+                        Delete Reservation
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+            {% if user == object.studio.owner and object.status == "pending" and perms.studios.change_studio %}
+
+                <div class="reservation-decisions">
+
+                    <h3>Manage Booking Request</h3>
+
+                    <form method="post"
+                          action="{% url 'reservations:decision' object.pk %}">
+                        {% csrf_token %}
+
+                        <input type="hidden"
+                               name="action"
+                               value="approve">
+
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Approve Reservation
+                        </button>
+                    </form>
+
+                    <form method="post"
+                          action="{% url 'reservations:decision' object.pk %}">
+                        {% csrf_token %}
+
+                        <input type="hidden"
+                               name="action"
+                               value="reject">
+
+                        <button type="submit"
+                                class="btn btn-danger">
+                            Reject Reservation
+                        </button>
+                    </form>
+
+                </div>
+
+            {% endif %}
+
+            {% if object.equipment_checklist %}
+                <div class="reservation-checklist">
+                    <h3>Equipment Preparation Checklist</h3>
+
+                    <p>{{ object.equipment_checklist|linebreaks }}</p>
+                </div>
+            {% endif %}
+
+            <div class="detail-actions">
+                <a href="{% url 'reservations:list' %}"
+                   class="btn btn-outline">
+                    Back to Reservations
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+{% endblock %}

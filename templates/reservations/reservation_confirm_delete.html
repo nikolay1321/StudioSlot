@@ -1,0 +1,38 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Delete Reservation | StudioSlot{% endblock %}
+
+{% block content %}
+<section class="form-container">
+
+    <h1>Delete Reservation</h1>
+
+    <p>
+        Are you sure you want to delete your reservation
+        for <strong>{{ object.studio.name }}</strong>?
+    </p>
+
+    <p class="form-intro">
+        Start: {{ object.start_at|date:"d M Y, H:i" }}
+    </p>
+
+    <p class="form-intro">
+        This action cannot be undone.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <button type="submit" class="btn btn-danger">
+            Yes, Delete Reservation
+        </button>
+
+        <a href="{% url 'reservations:detail' object.pk %}"
+           class="btn btn-outline">
+            Cancel
+        </a>
+    </form>
+
+</section>
+{% endblock %}

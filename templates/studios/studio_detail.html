@@ -1,0 +1,139 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ object.name }} | StudioSlot{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+
+        <div class="card equipment-detail">
+
+            {% if object.cover_image %}
+                <img
+                    src="{{ object.cover_image.url }}"
+                    alt="{{ object.name }}"
+                    class="equipment-detail-image"
+                >
+            {% endif %}
+
+            <h1 class="section-title">
+                {{ object.name }}
+            </h1>
+
+            <p>
+                <strong>City:</strong>
+                {{ object.city }}
+            </p>
+
+            <p>
+                <strong>Address:</strong>
+                {{ object.address }}
+            </p>
+
+            <p>
+                <strong>Studio Owner:</strong>
+                {{ object.owner.username }}
+            </p>
+
+            <p>
+                <strong>Capacity:</strong>
+                {{ object.capacity }} people
+            </p>
+
+            <h2 class="equipment-price">
+                {{ object.hourly_rate }} / hour
+            </h2>
+
+            <h3>About This Studio</h3>
+
+            <p>{{ object.description|linebreaks }}</p>
+
+            <h3 style="margin-top: 30px;">
+                Available Equipment
+            </h3>
+
+            <div class="equipment-grid">
+
+                {% for item in object.available_equipment.all %}
+                    <div class="card">
+
+                        {% if item.image %}
+                            <img
+                                src="{{ item.image.url }}"
+                                alt="{{ item.name }}"
+                                class="equipment-image"
+                            >
+                        {% endif %}
+
+                        <h3>{{ item.name }}</h3>
+
+                        <p>{{ item.category.name }}</p>
+
+                        <a href="{% url 'equipment:detail' item.pk %}"
+                           class="btn btn-outline">
+                            View Equipment
+                        </a>
+
+                    </div>
+                {% empty %}
+                    <p>
+                        No equipment has been added
+                        to this studio yet.
+                    </p>
+                {% endfor %}
+
+            </div>
+
+
+            {% if user.is_authenticated %}
+
+                {% if perms.reservations.add_reservation and user != object.owner %}
+                    <div class="detail-actions">
+                        <a href="{% url 'reservations:add' %}?studio={{ object.pk }}"
+                           class="btn btn-primary">
+                            📅 Book This Studio
+                        </a>
+                    </div>
+                {% endif %}
+
+            {% else %}
+
+                <div class="detail-actions">
+                    <a href="{% url 'accounts:login' %}"
+                       class="btn btn-primary">
+                        Log In to Book This Studio
+                    </a>
+                </div>
+
+            {% endif %}
+
+
+            {% if user == object.owner %}
+                <div class="detail-actions">
+
+                    <a href="{% url 'studios:edit' object.pk %}"
+                       class="btn btn-outline">
+                        Edit Studio
+                    </a>
+
+                    <a href="{% url 'studios:delete' object.pk %}"
+                       class="btn btn-outline">
+                        Delete Studio
+                    </a>
+
+                </div>
+            {% endif %}
+
+            <div class="detail-actions">
+                <a href="{% url 'studios:list' %}"
+                   class="btn btn-outline">
+                    Back to Studios
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+{% endblock %}

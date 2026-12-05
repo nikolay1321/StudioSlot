@@ -1,0 +1,36 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Delete Studio | StudioSlot{% endblock %}
+
+{% block content %}
+<section class="form-container">
+
+    <h1>Delete Studio</h1>
+
+    <p>
+        Are you sure you want to delete
+        <strong>{{ object.name }}</strong>?
+    </p>
+
+    <p class="form-intro">
+        This action cannot be undone.
+        Reservations and reviews associated with
+        this studio may also be deleted.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <button type="submit" class="btn btn-primary">
+            Yes, Delete Studio
+        </button>
+
+        <a href="{% url 'studios:detail' object.pk %}"
+           class="btn btn-outline">
+            Cancel
+        </a>
+    </form>
+
+</section>
+{% endblock %}
