@@ -1,0 +1,39 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Page Not Found | StudioSlot{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container error-page">
+
+        <div class="error-card">
+
+            <div class="error-code">404</div>
+
+            <h1>Oops! Page Not Found.</h1>
+
+            <p>
+                The page you're looking for doesn't exist,
+                has been moved, or is no longer available.
+            </p>
+
+            <div class="error-actions">
+
+                <a href="{% url 'home' %}"
+                   class="btn btn-primary">
+                    Back to Home
+                </a>
+
+                <a href="{% url 'studios:list' %}"
+                   class="btn btn-outline">
+                    Browse Studios
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+{% endblock %}

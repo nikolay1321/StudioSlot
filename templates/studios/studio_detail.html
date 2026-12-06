@@ -1,5 +1,6 @@
 
 {% extends 'base.html' %}
+{% load studio_extras %}
 
 {% block title %}{{ object.name }} | StudioSlot{% endblock %}
 
@@ -108,6 +109,73 @@
 
             {% endif %}
 
+
+            <div class="studio-reviews">
+
+                <div class="reviews-heading">
+
+                <div>
+                    <h2>Studio Reviews</h2>
+
+                    <p class="review-summary">
+                        {% studio_rating_summary object %}
+                    </p>
+                </div>
+
+                    {% if can_review %}
+                        <a href="{% url 'reviews:add' object.pk %}"
+                           class="btn btn-primary">
+                            + Write a Review
+                        </a>
+                    {% endif %}
+                </div>
+
+                {% for review in object.reviews.all %}
+                    <div class="card review-card">
+
+                        <div class="review-header">
+                            <h3>
+                                {{ review.author.display_name|default:review.author.username }}
+                            </h3>
+
+                            <span class="review-rating">
+                                {{ review.rating|rating_stars }}
+                                ({{ review.rating }}/5)
+                            </span>
+                        </div>
+
+                        <p class="review-date">
+                            {{ review.created_at|date:"d M Y" }}
+                        </p>
+
+                        <p class="review-comment">
+                            {{ review.comment|linebreaks }}
+                        </p>
+
+                        {% if user == review.author %}
+                            <div class="detail-actions">
+
+                                <a href="{% url 'reviews:edit' review.pk %}"
+                                   class="btn btn-outline">
+                                    Edit Review
+                                </a>
+
+                                <a href="{% url 'reviews:delete' review.pk %}"
+                                   class="btn btn-danger">
+                                    Delete Review
+                                </a>
+
+                            </div>
+                        {% endif %}
+
+                    </div>
+                {% empty %}
+                    <p class="section-subtitle">
+                        No reviews yet. Be the first to share your experience!
+                    </p>
+                {% endfor %}
+
+            </div>
 
             {% if user == object.owner %}
                 <div class="detail-actions">

@@ -15,6 +15,7 @@ from django.views.generic import (
 )
 from .forms import StudioForm, StudioEditForm
 from .models import Studio
+from reviews.models import Review
 
 # Create your views here.
 
@@ -91,8 +92,30 @@ class StudioDetailView(DetailView):
         return Studio.objects.select_related(
             "owner"
         ).prefetch_related(
-            "available_equipment"
+            "available_equipment",
+            "reviews__author",
         )
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        user = self.request.user
+        user_review = None
+
+        if user.is_authenticated:
+            user_review = Review.objects.filter(
+                studio=self.object,
+                author=user,
+            ).first()
+
+        context["can_review"] = (
+            user.is_authenticated
+            and user.has_perm("reviews.add_review")
+            and user != self.object.owner
+            and user_review is None
+        )
+
+        return context
 
 
 class StudioCreateView(
