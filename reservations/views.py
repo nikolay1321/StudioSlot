@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from .tasks import generate_equipment_checklist
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.db import transaction, models
@@ -193,6 +194,11 @@ class ReservationDecisionView(
                 )
 
             reservation.save(update_fields=["status"])
+
+            if action == "approve":
+                generate_equipment_checklist.delay_on_commit(
+                    reservation.pk
+                )
 
         return redirect(
             "reservations:detail",
