@@ -65,7 +65,7 @@ INSTALLED_APPS = [
 
     'rest_framework',
 
-    'accounts',
+    "accounts.apps.AccountsConfig",
     'equipment',
     'studios',
     'reservations',
