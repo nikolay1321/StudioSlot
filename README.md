@@ -9,6 +9,18 @@ The project was developed as part of the SoftUni Django Advanced course.
 
 ## Features
 
+
+## Live Website
+
+StudioSlot is deployed on Railway.
+
+https://studioslot-production.up.railway.app/
+
+## GitHub Repository
+
+https://github.com/nikolay1321/StudioSlot
+
+
 ### User Accounts
 - User registration, login, and logout
 - Extended user profiles with avatars and biographies
